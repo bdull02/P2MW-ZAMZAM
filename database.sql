@@ -207,3 +207,13 @@ JOIN (SELECT 'B' r UNION ALL SELECT 'S') x ON x.r=m.sender_role
 JOIN users sdr ON sdr.id=IF(x.r='B',c.buyer_id,c.seller_id)
 WHERE NOT EXISTS (SELECT 1 FROM messages old WHERE old.conversation_id=c.id)
 ORDER BY c.id,m.urut;
+
+
+-- ============================================================
+-- LOG AI CHATBOT (juga dipakai untuk membatasi jumlah chat AI per jam)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS ai_chat_logs (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, pertanyaan VARCHAR(1000) NOT NULL, jawaban TEXT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX idx_ailog_user_time(user_id,created_at),
+ CONSTRAINT fk_ailog_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;

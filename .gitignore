@@ -1,0 +1,3 @@
+config/ai.local.php
+uploads/*
+!uploads/.htaccess

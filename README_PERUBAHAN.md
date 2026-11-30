@@ -20,3 +20,20 @@ Akun demo (password `Demo1234`): `penjual@jbgarage.test`, `pembeli@jbgarage.test
 - `api/inspectors.php` — daftar inspektor tersedia
 
 Catatan: folder `screenshots/` masih menampilkan versi lama dan perlu diambil ulang.
+
+
+## Fitur AI Chatbot "Mas JB" (khusus akun pembeli)
+- Tombol "🤖 Tanya Mas JB" muncul di halaman utama untuk pembeli yang login.
+- Fungsi: rekomendasi berdasarkan budget/kebutuhan/selera, bantu komparasi unit, cek inspektor, lalu arahkan ke penjual lewat kartu iklan (tombol "Lihat & chat penjual").
+- Data iklan dibaca langsung dari database setiap kali AI menjawab (hanya iklan berstatus Aktif). Satu iklan = satu unit, jadi "stok tersedia" = iklan masih Aktif.
+- File: `api/ai.php` (backend + tool database), `assets/ai-chat.js` (widget), `config/ai.php` (konfigurasi), tabel `ai_chat_logs`.
+
+### Cara mengaktifkan
+1. Buat API key di console.anthropic.com.
+2. Buat file `config/ai.local.php`:
+   `<?php return ['api_key' => 'sk-ant-xxxxx'];`
+   (atau set environment variable `ANTHROPIC_API_KEY`). Jangan taruh key di file JS/HTML.
+3. Pastikan ekstensi `curl` aktif di `php.ini` (default XAMPP sudah aktif).
+4. Import ulang `database.sql` untuk menambah tabel `ai_chat_logs`.
+
+Model default `claude-3-5-sonnet-20241022` / `claude-sonnet-5-5`; ganti `model` di config (mis. `claude-3-5-haiku-20241022`) bila ingin lebih hemat. Batas pemakaian default 40 chat AI per pembeli per jam (`max_requests_per_hour`).
