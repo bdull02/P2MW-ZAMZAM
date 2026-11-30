@@ -6,12 +6,12 @@
 (() => {
   const KEY = "jb_ai_hist";
   const CHIPS = [
-    "Budget 100 jutaan, butuh mobil buat keluarga",
-    "Motor irit buat harian, budget di bawah 20 juta",
-    "Ada unit apa aja yang tersedia sekarang?",
+    "Budget 15 jutaan, motor apa ya yang cocok buat harian?",
+    "Bingung pilih Beat atau Scoopy, enakan mana?",
+    "Ada motor apa aja yang tersedia sekarang?",
   ];
   const WELCOME =
-    "Halo, aku Mas JB 👋 Bingung mau pilih motor atau mobil apa? Ceritain aja budget, kebutuhan, atau selera kamu. Nanti aku carikan dari unit yang lagi tersedia, bantu bandingin, terus arahin ke penjualnya.";
+    "Halo, aku Mas JB 👋 Lagi bingung mau pilih motor apa? Ceritain aja budget, daerah pemakaian, atau kebutuhan kamu — kita diskusi bareng! Nanti aku carikan dari stok motor yang tersedia, bantu bandingin pilihannya, terus arahin langsung ke penjualnya.";
 
   let hist = [];
   let busy = false;
@@ -137,7 +137,7 @@
         <div class="ai-msgs" id="aiMsgs"></div>
         <form class="ai-foot" id="aiForm">
           <div class="input-group">
-            <input type="text" class="form-control" id="aiInput" maxlength="1000" placeholder="Tanya apa aja soal motor/mobil…" autocomplete="off">
+            <input type="text" class="form-control" id="aiInput" maxlength="1000" placeholder="Tanya apa aja soal motor…" autocomplete="off">
             <button class="btn btn-primary" id="aiSend" type="submit">Kirim</button>
           </div>
         </form>
