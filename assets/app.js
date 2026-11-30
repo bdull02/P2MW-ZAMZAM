@@ -42,9 +42,9 @@ const JB = (() => {
 
       text = await r.text();
 
-      // Retry sekali jika server serverless sedang cold-start / transient 502-504
-      if (attempt === 0 && (r.status === 502 || r.status === 503 || r.status === 504 || text.trim() === "")) {
-        await new Promise((res) => setTimeout(res, 600));
+      // Retry sekali jika server serverless sedang cold-start / transient 502-504 / 429
+      if (attempt === 0 && (r.status === 429 || r.status === 502 || r.status === 503 || r.status === 504 || text.trim() === "")) {
+        await new Promise((res) => setTimeout(res, 700));
         continue;
       }
 
@@ -56,6 +56,11 @@ const JB = (() => {
     try {
       d = JSON.parse(text);
     } catch {
+      if (r.status === 403) {
+        throw new Error(
+          "Akses ditolak sementara oleh proteksi keamanan server (HTTP 403). Silakan muat ulang halaman (refresh) atau nonaktifkan VPN/AdBlocker, lalu coba lagi.",
+        );
+      }
       throw new Error(
         `Server sedang sibuk (HTTP ${r.status}). Silakan coba lagi beberapa saat.`,
       );
