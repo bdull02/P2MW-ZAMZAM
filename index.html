@@ -58,25 +58,7 @@
     <section id="tentang" class="mb-5">
       <h2 class="section-title">Tentang</h2>
       <div class="row g-4">
-        <div class="col-lg-6">
-          <div class="card h-100">
-            <div class="card-body p-4">
-              <!-- Latihan 1: judul dengan tag heading -->
-              <h2 class="h3">Profil Mahasiswa Semester 3</h2>
-              <p class="text-secondary">Halaman ini dibuat sebagai Tugas Mandiri Praktikum Bootstrap 5.</p>
-              <table class="table table-sm mb-0">
-                <tbody>
-                  <tr><th scope="row" style="width:35%">Nama</th><td>Zamzam Firdaus</td></tr>
-                  <tr><th scope="row">NIM</th><td>2500853</td></tr>
-                  <tr><th scope="row">Program Studi</th><td>Pendidikan Sistem dan Teknologi Informasi</td></tr>
-                  <tr><th scope="row">Semester</th><td>3</td></tr>
-                  <tr><th scope="row">Tema Web</th><td>E-commerce — JB GARAGE</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
+        <div class="col-12">
           <div class="card h-100">
             <div class="card-body p-4">
               <h3 class="h5">Apa itu JB GARAGE?</h3>
@@ -231,8 +213,7 @@
 
   <footer class="py-4 mt-4">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
-      <span>© 2026 JB GARAGE </span>
-      <span>Dibuat oleh Zamzam Firdaus · 2500853</span>
+      <span>© 2026 JB GARAGE</span>
     </div>
   </footer>
 
