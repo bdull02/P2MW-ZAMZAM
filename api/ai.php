@@ -30,18 +30,22 @@ if (!$cfg['api_key'] || $cfg['api_key'] === 'ISI_API_KEY_ANDA') {
 $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
 
 // ---------- Batas pemakaian per jam ----------
-$intervalSql = ($driver === 'pgsql') ? "NOW() - INTERVAL '1 hour'" : "NOW() - INTERVAL 1 HOUR";
-$q = $pdo->prepare("
-    SELECT COUNT(*) FROM ai_chat_logs
-    WHERE user_id = ? AND created_at > ($intervalSql)
-");
-$q->execute([$u['id']]);
+try {
+    $intervalSql = ($driver === 'pgsql') ? "NOW() - INTERVAL '1 hour'" : "NOW() - INTERVAL 1 HOUR";
+    $q = $pdo->prepare("
+        SELECT COUNT(*) FROM ai_chat_logs
+        WHERE user_id = ? AND created_at > ($intervalSql)
+    ");
+    $q->execute([$u['id']]);
 
-if ((int) $q->fetchColumn() >= (int) $cfg['max_requests_per_hour']) {
-    respond([
-        'success' => false,
-        'message' => 'Kamu sudah banyak nanya nih, istirahat sebentar ya. Coba lagi sekitar satu jam lagi.'
-    ], 429);
+    if ((int) $q->fetchColumn() >= (int) $cfg['max_requests_per_hour']) {
+        respond([
+            'success' => false,
+            'message' => 'Kamu sudah banyak nanya nih, istirahat sebentar ya. Coba lagi sekitar satu jam lagi.'
+        ], 429);
+    }
+} catch (Throwable $e) {
+    error_log('AI rate limit check error: ' . $e->getMessage());
 }
 
 
@@ -473,10 +477,14 @@ $reply = trim(preg_replace('/\s*\[\[iklan:\d+\]\]/', '', $raw));
 
 
 // ---------- Catat log ----------
-$pdo->prepare("
-    INSERT INTO ai_chat_logs (user_id, pertanyaan, jawaban)
-    VALUES (?, ?, ?)
-")->execute([$u['id'], mb_substr($lastUserText, 0, 1000), $reply]);
+try {
+    $pdo->prepare("
+        INSERT INTO ai_chat_logs (user_id, pertanyaan, jawaban)
+        VALUES (?, ?, ?)
+    ")->execute([$u['id'], mb_substr($lastUserText, 0, 1000), $reply]);
+} catch (Throwable $e) {
+    error_log('AI chat log error: ' . $e->getMessage());
+}
 
 
 respond([
