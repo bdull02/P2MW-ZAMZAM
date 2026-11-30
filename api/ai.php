@@ -6,6 +6,26 @@
 // berdasarkan data iklan yang tersedia saat ini
 // ==========================================
 
+ob_start();
+@set_time_limit(55);
+
+register_shutdown_function(function () {
+    $err = error_get_last();
+    if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
+        if (!headers_sent()) {
+            http_response_code(502);
+            header('Content-Type: application/json; charset=utf-8');
+        }
+        echo json_encode([
+            'success' => false,
+            'message' => 'Mas JB lagi kepenuhan permintaan, coba kirim ulang pesannya ya.'
+        ], JSON_UNESCAPED_UNICODE);
+    }
+});
+
 require __DIR__ . '/bootstrap.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -316,7 +336,7 @@ function call_claude($cfg, $payload)
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 60,
+            CURLOPT_TIMEOUT => 20,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_POSTFIELDS => $jsonPayload
         ]);
@@ -330,7 +350,7 @@ function call_claude($cfg, $payload)
                 'method' => 'POST',
                 'header' => implode("\r\n", $headers),
                 'content' => $jsonPayload,
-                'timeout' => 60,
+                'timeout' => 20,
                 'ignore_errors' => true
             ]
         ]);
@@ -356,7 +376,7 @@ $messages = $history;
 $final = null;
 
 // Normalisasi alias nama model
-$model = $cfg['model'] ?? 'auto';
+$model = $cfg['model'] ?? 'deepseek-v4-flash';
 $targetModel = $model;
 if (strpos($cfg['api_url'] ?? '', 'api.anthropic.com') !== false) {
     $modelAliases = [
@@ -367,7 +387,7 @@ if (strpos($cfg['api_url'] ?? '', 'api.anthropic.com') !== false) {
     $targetModel = $modelAliases[$model] ?? $model;
 }
 
-for ($i = 0; $i < 6; $i++) {
+for ($i = 0; $i < 4; $i++) {
 
     $res = call_claude($cfg, [
         'model' => $targetModel,
