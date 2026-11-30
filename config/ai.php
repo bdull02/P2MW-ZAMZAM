@@ -1,19 +1,12 @@
 <?php
 // ==========================================
-// KONFIGURASI AI CHATBOT (Anthropic Claude)
+// KONFIGURASI AI CHATBOT (Ryzumi AI / Anthropic Claude)
 // ==========================================
-// Cara paling aman: isi API key lewat environment variable ANTHROPIC_API_KEY,
-// atau buat file config/ai.local.php (tidak ikut git) yang me-return array
-// dengan key yang ingin ditimpa, contoh:
-//
-//   <?php return ['api_key' => 'sk-ant-xxxxx'];
-//
-// JANGAN taruh API key di file JavaScript / HTML.
 
 $config = [
-    'api_key'  => getenv('ANTHROPIC_API_KEY') ?: 'ISI_API_KEY_ANDA',
-    'api_url'  => getenv('ANTHROPIC_API_URL') ?: 'https://api.anthropic.com/v1/messages',
-    'model'    => getenv('ANTHROPIC_MODEL') ?: 'claude-3-5-sonnet-20241022',   // atau 'claude-3-5-haiku-20241022' / 'claude-sonnet-5-5'
+    'api_key'  => getenv('ANTHROPIC_API_KEY') ?: 'sk-qwen-ba5aa410b6245b070316bb3d9458b9973328a5302f404ecd',
+    'api_url'  => getenv('ANTHROPIC_API_URL') ?: 'https://router.ryzumi.net/v1/messages',
+    'model'    => getenv('ANTHROPIC_MODEL') ?: 'auto',
     'max_tokens' => 1024,
     'max_requests_per_hour' => 40,       // batas chat AI per pembeli per jam (kontrol biaya)
 ];

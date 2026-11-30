@@ -301,6 +301,7 @@ function call_claude($cfg, $payload)
 {
     $headers = [
         'Content-Type: application/json',
+        'Authorization: Bearer ' . $cfg['api_key'],
         'x-api-key: ' . $cfg['api_key'],
         'anthropic-version: 2023-06-01'
     ];
@@ -353,12 +354,16 @@ $messages = $history;
 $final = null;
 
 // Normalisasi alias nama model
-$model = $cfg['model'] ?? 'claude-3-5-sonnet-20241022';
-$modelAliases = [
-    'claude-sonnet-5-5' => 'claude-3-5-sonnet-20241022',
-    'claude-haiku-5-5'  => 'claude-3-5-haiku-20241022',
-];
-$targetModel = $modelAliases[$model] ?? $model;
+$model = $cfg['model'] ?? 'auto';
+$targetModel = $model;
+if (strpos($cfg['api_url'] ?? '', 'api.anthropic.com') !== false) {
+    $modelAliases = [
+        'claude-sonnet-5-5' => 'claude-3-5-sonnet-20241022',
+        'claude-haiku-5-5'  => 'claude-3-5-haiku-20241022',
+        'auto'              => 'claude-3-5-sonnet-20241022'
+    ];
+    $targetModel = $modelAliases[$model] ?? $model;
+}
 
 for ($i = 0; $i < 6; $i++) {
 
